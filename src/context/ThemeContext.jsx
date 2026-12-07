@@ -1,5 +1,9 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 
+// ThemeContext: stores the current theme ("light" or "dark"). Whenever it changes, the effect
+// adds/removes the `dark` class on <html> and saves the choice to localStorage.
+
+
 const STORAGE_KEY = 'notes-app-theme'
 const ThemeContext = createContext(null)
 function loadTheme() {

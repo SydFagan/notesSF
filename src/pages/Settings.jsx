@@ -2,6 +2,10 @@ import { useState } from 'react'
 import { useNotes } from '../context/NotesContext.jsx'
 import { useTheme } from '../context/ThemeContext.jsx'
 
+// Settings: theme buttons (read/write ThemeContext) and "Delete all notes".
+// Deleting all takes two clicks: the first only sets confirming to true,
+// which swaps in a Yes/Cancel prompt; only "Yes" deletes.
+
 export default function Settings() {
   const { theme, setTheme } = useTheme()
   const { notes, deleteAllNotes } = useNotes()

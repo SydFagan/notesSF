@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 
+// Catch-all page for any URL that doesn't match a route.
+
 export default function NotFound() {
   return (
     <div className="flex flex-1 items-center justify-center p-8">

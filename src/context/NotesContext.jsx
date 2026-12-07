@@ -3,6 +3,14 @@ import { createContext, useContext, useEffect, useState } from 'react'
 const STORAGE_KEY = 'notes-app-notes'
 const NotesContext = createContext()
 
+// NotesContext: the single source of truth for notes.
+//  `notes` is stored in useState. The function passed to useState runs only on
+//   the first render, so localStorage is read once.
+//  The useEffect runs whenever `notes` changes and saves it to the localStorage.
+//  The note functions never change the old array; it'll make a new one
+//   (spread / map / filter) so React notices and re-renders. Uses the
+//   setNotes(prev => ...) form so they always work from the latest notes.
+
 export function NotesProvider({ children }) {
   const [notes, setNotes] = useState(() => {
     try {

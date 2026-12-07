@@ -4,6 +4,11 @@ import { useNotes } from '../context/NotesContext.jsx'
 import NoteList from './NoteList.jsx'
 import QuoteButton from './QuoteButton.jsx'
 
+// Sidebar: title, New Note button, quote button and the search box.
+// search is a controlled input: its value is stored in state and each keystroke
+// calls setSearch. NoteList gets the text and does the filtering. 
+// createNote() returns the new note, so that wecan navigate straight to its URL.
+
 export default function Sidebar() {
   const { createNote } = useNotes()
   const navigate = useNavigate()

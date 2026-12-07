@@ -2,6 +2,15 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useNotes } from '../context/NotesContext.jsx'
 import { formatFullDate } from '../utils.js'
 
+
+// NoteEditor: the open note comes from the URL, not from state.
+// useParams() gives noteId, and we look that note up in context, so
+// refreshing or bookmarking /notes/<id> reopens the same note.
+// If there's no note with that id we return "Note not found" early.
+// The inputs are controlled: value comes from the note, and onChange calls
+// updateNote.
+
+
 export default function NoteEditor() {
   const { noteId } = useParams()
   const { notes, updateNote, deleteNote } = useNotes()

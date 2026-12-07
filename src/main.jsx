@@ -6,6 +6,11 @@ import { NotesProvider } from './context/NotesContext.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import './index.css'
 
+// Entry point. Wraps the app in three providers, outermost first:
+// BrowserRouter (gives every component access to the URL), ThemeProvider
+// (light/dark setting), and NotesProvider (the notes array + functions).
+// Anything inside a provider can read it with useContext.
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>

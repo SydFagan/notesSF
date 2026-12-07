@@ -2,6 +2,11 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useNotes } from '../context/NotesContext.jsx'
 
+// QuoteButton: grabs a random quote and turns it into a note.
+// loading=true disables the button -> fetch -> check res.ok -> create the note -> go to it.
+// Any failure goes to catch and shows an error; no note is created.
+// finally turns loading off either way.
+
 export default function QuoteButton() {
   const { createNote } = useNotes()
   const navigate = useNavigate()

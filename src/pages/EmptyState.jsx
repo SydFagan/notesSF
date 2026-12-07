@@ -11,3 +11,5 @@ export default function EmptyState() {
     </div>
   )
 }
+
+// Shown at "/" (the index route) when no note is open.
