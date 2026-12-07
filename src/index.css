@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-display: "Limelight", "Josefin Sans", sans-serif;
+  --font-ui: "Josefin Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+
+  --color-ink-950: #0b0f0e;
+  --color-ink-900: #121816;
+  --color-ink-800: #1a221f;
+  --color-ink-700: #26312d;
+  --color-ink-600: #364440;
+
+  --color-parchment-50: #f8f2e4;
+  --color-parchment-100: #efe4cb;
+  --color-parchment-200: #e0cfa8;
+  --color-parchment-300: #cbb588;
+
+  --color-brass-200: #f0d9a2;
+  --color-brass-300: #e2c27a;
+  --color-brass-400: #c9a24d;
+  --color-brass-500: #a6822f;
+  --color-brass-600: #85661f;
+  --color-brass-700: #5f4815;
+
+  --color-verdigris-300: #8cc5b6;
+  --color-verdigris-400: #5fa596;
+  --color-verdigris-600: #2f6f63;
+  --color-verdigris-800: #1a3d36;
+
+  --color-blood-300: #e08a80;
+  --color-blood-400: #c0453f;
+  --color-blood-600: #8a2424;
+  --color-blood-900: #3a1212;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+}
+
+.deco-sunburst {
+  background-image:
+    radial-gradient(circle at 50% 120%, transparent 0 30%, var(--sunburst-fade) 70%),
+    repeating-conic-gradient(from 270deg at 50% 120%, var(--sunburst-ray) 0deg 2deg, transparent 2deg 8deg);
+  --sunburst-ray: rgb(166 130 47 / 0.09);
+  --sunburst-fade: var(--color-parchment-50);
+}
+.dark .deco-sunburst {
+  --sunburst-ray: rgb(201 162 77 / 0.07);
+  --sunburst-fade: var(--color-ink-900);
+}
+
+.deco-frame {
+  border: 1px solid var(--color-brass-500);
+  outline: 1px solid var(--color-brass-500);
+  outline-offset: 4px;
+}
+
+.deco-divider {
+  height: 4px;
+  border-top: 1px solid var(--color-brass-500);
+  border-bottom: 1px solid var(--color-brass-500);
+  mask-image: linear-gradient(to right, transparent, #000 15%, #000 85%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brass-600) transparent;
+}
