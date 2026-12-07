@@ -1,4 +1,4 @@
-# The Patron Files
+# The Patrons
 
 Here I have built a notes app in React, modeled on the macOS Notes app, themed after the best game known to man (Deadlock). Everything is stored in the browser's `localStorage`;
 
